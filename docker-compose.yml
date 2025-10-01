@@ -1,0 +1,23 @@
+services:
+  jupyterlab:
+    image: jupyter/datascience-notebook:latest
+    container_name: jupyterlab-datascience
+    ports:
+      - "8889:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work  # Ruta relativa a la carpeta donde está docker-compose.yml
+    restart: always
+    environment:
+      - JUPYTER_TOKEN=  # Deja el token vacío para no requerir autenticación
+    command: start-notebook.sh --NotebookApp.token=''
+
+  rstudio:
+    image: rocker/tidyverse:latest
+    container_name: rstudio-server
+    ports:
+      - "8787:8787"
+    environment:
+      - PASSWORD=rstudio
+    volumes:
+      - ./rstudio:/home/rstudio  # También ruta relativa
+    restart: always
